@@ -5,7 +5,7 @@
  */
 
 // @lc code=start
-class Solution {
+class Solution34 {
     public int[] searchRange(int[] nums, int target) {
         int first = binarySearch(nums, target, true);
         int last = binarySearch(nums, target, false);
@@ -19,9 +19,9 @@ class Solution {
             int mid = left + ((right - left) / 2);
             if (nums[mid] == target) {
                 index = mid;
-                if (lower) { //在左区间查找起点
+                if (lower) { // 在左区间查找起点
                     right = mid;
-                } else { //在右区间查找终点
+                } else { // 在右区间查找终点
                     left = mid + 1;
                 }
             } else if (nums[mid] > target) {
@@ -31,6 +31,15 @@ class Solution {
             }
         }
         return index; // -1 means not found
+    }
+
+    public static void main(String[] args) {
+        Solution34 solution = new Solution34();
+        int[] nums = { 5, 7, 7, 8, 8, 10 };
+        int target = 8;
+        int[] result = solution.searchRange(nums, target);
+        System.out
+                .println("First and Last Position of Element in Sorted Array: [" + result[0] + ", " + result[1] + "]");
     }
 }
 // @lc code=end
